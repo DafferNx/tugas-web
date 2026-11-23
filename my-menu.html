@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menu Saya &amp; Tambah Resep - DapurKita</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>DapurKita</h1>
+        <nav>
+            <ul>
+                <li><a href="index.html">Beranda (Dashboard)</a></li>
+                <li><a href="my-menu.html">Menu Saya</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <div class="container">
+            <section>
+                <h2>Menu Makanan yang Pernah Saya Buat</h2>
+                <p>Berikut adalah arsip resep pribadi yang telah Anda publikasikan.</p>
+
+                <div id="pesan-menu" class="pesan-status"></div>
+                <div id="daftar-resep-saya"></div>
+            </section>
+
+            <hr>
+
+            <section>
+                <h2 id="judul-form">Tambah Resep Baru</h2>
+                <p>Isi formulir di bawah ini untuk membagikan resep kreasi Anda sendiri ke dalam aplikasi.</p>
+
+                <div class="card">
+                    <form id="form-resep">
+                        <input type="hidden" id="id-resep">
+
+                        <div>
+                            <label for="nama-resep">Judul Resep:</label>
+                            <input type="text" id="nama-resep" required placeholder="Contoh: Rendang Daging Sapi">
+                        </div>
+
+                        <div>
+                            <label for="pembuat-resep">Nama Pembuat:</label>
+                            <input type="text" id="pembuat-resep" required placeholder="Contoh: Siti Rahma">
+                        </div>
+
+                        <div>
+                            <label for="kategori-menu">Kategori Menu:</label>
+                            <select id="kategori-menu">
+                                <option value="Makanan Utama">Makanan Utama</option>
+                                <option value="Camilan">Camilan</option>
+                                <option value="Minuman">Minuman</option>
+                                <option value="Makanan Penutup">Makanan Penutup</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label for="deskripsi-resep">Deskripsi Singkat:</label>
+                            <textarea id="deskripsi-resep" rows="3" required
+                                placeholder="Ceritakan sedikit tentang resep ini..."></textarea>
+                        </div>
+
+                        <div>
+                            <label for="bahan-resep">Input Bahan-Bahan:</label>
+                            <textarea id="bahan-resep" rows="5"
+                                placeholder="Tuliskan daftar bahan beserta takarannya (satu bahan per baris)..."
+                                required></textarea>
+                        </div>
+
+                        <div>
+                            <label for="langkah-resep">Langkah-Langkah Pengerjaan:</label>
+                            <textarea id="langkah-resep" rows="6"
+                                placeholder="Tuliskan tahapan memasak secara berurutan (satu langkah per baris)..."
+                                required></textarea>
+                        </div>
+
+                        <div>
+                            <button type="submit" id="tombol-simpan">Simpan dan Publikasikan Resep</button>
+                        </div>
+                    </form>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 DapurKita. Hak Cipta Dilindungi.</p>
+    </footer>
+
+    <script src="js/app.js"></script>
+</body>
+
+</html>

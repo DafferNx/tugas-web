@@ -1,0 +1,35 @@
+### Ambil semua resep
+GET http://localhost:3000/recipes
+
+### Filter resep berdasarkan kategori
+GET http://localhost:3000/recipes?category=Makanan%20Utama
+
+### Hitung total resep
+GET http://localhost:3000/recipes/count
+
+### Ambil detail satu resep
+GET http://localhost:3000/recipes/1
+
+### Tambah resep baru
+POST http://localhost:3000/recipes
+Content-Type: application/json
+
+{
+  "title": "Soto Ayam Lamongan",
+  "author": "Siti Rahma",
+  "category": "Makanan Utama",
+  "description": "Soto ayam kuah kuning gurih dengan taburan koya.",
+  "ingredients": "500 gr ayam\n2 batang serai\nBumbu halus kunyit dan bawang",
+  "steps": "Rebus ayam hingga matang.\nTumis bumbu halus lalu masukkan ke kuah.\nSajikan hangat."
+}
+
+### Update resep
+PATCH http://localhost:3000/recipes/1
+Content-Type: application/json
+
+{
+  "title": "Nasi Goreng Spesial Nusantara"
+}
+
+### Hapus resep
+DELETE http://localhost:3000/recipes/7
