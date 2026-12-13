@@ -27,14 +27,21 @@
                 <p>Temukan berbagai inspirasi menu makanan menarik yang dibagikan oleh pengguna lain.</p>
 
                 <div class="card">
-                    <label for="filter-kategori">Pilih Kategori:</label>
-                    <select id="filter-kategori">
-                        <option value="">Semua Kategori</option>
-                        <option value="Makanan Utama">Makanan Utama</option>
-                        <option value="Camilan">Camilan</option>
-                        <option value="Minuman">Minuman</option>
-                        <option value="Makanan Penutup">Makanan Penutup</option>
-                    </select>
+                    <div style="margin-bottom: 0.75rem;">
+                        <label for="cari-resep">Cari Resep:</label>
+                        <input type="text" id="cari-resep" placeholder="Ketik judul, bahan, atau pembuat...">
+                    </div>
+
+                    <div>
+                        <label for="filter-kategori">Pilih Kategori:</label>
+                        <select id="filter-kategori">
+                            <option value="">Semua Kategori</option>
+                            <option value="Makanan Utama">Makanan Utama</option>
+                            <option value="Camilan">Camilan</option>
+                            <option value="Minuman">Minuman</option>
+                            <option value="Makanan Penutup">Makanan Penutup</option>
+                        </select>
+                    </div>
                     <p id="info-jumlah">Memuat resep...</p>
                 </div>
 
@@ -47,7 +54,7 @@
         <p>&copy; 2026 DapurKita. Hak Cipta Dilindungi.</p>
     </footer>
 
-    <script src="js/app.js"></script>
+    <script type="module" src="js/app.js"></script>
 </body>
 
 </html>

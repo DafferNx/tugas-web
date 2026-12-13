@@ -1,14 +1,65 @@
+import { validasiFormResep, filterResep, parseDaftarBaris } from './utils.js';
+
 const API_URL = '/recipes';
+let semuaResepCache = [];
+
+function debounce(fn, delay = 300) {
+  let timer;
+  return function (...args) {
+    clearTimeout(timer);
+    timer = setTimeout(() => fn.apply(this, args), delay);
+  };
+}
+
+function renderDaftarResep(daftarResep, totalSemua) {
+  const wadah = document.getElementById('daftar-resep');
+  if (!wadah) return;
+
+  document.getElementById('info-jumlah').textContent =
+    'Menampilkan ' + daftarResep.length + ' dari total ' + totalSemua + ' resep.';
+
+  wadah.innerHTML = '';
+
+  daftarResep.forEach(function (resep) {
+    const kartu = document.createElement('div');
+    kartu.className = 'card';
+
+    // Optimisasi 2: Lazy loading & dimensi eksplisit untuk mencegah CLS
+    const gambarHtml = resep.imageUrl
+      ? '<img src="' +
+      resep.imageUrl +
+      '" alt="' +
+      resep.title +
+      '" loading="lazy" decoding="async" width="400" height="250">'
+      : '';
+
+    kartu.innerHTML =
+      '<article>' +
+      gambarHtml +
+      '<h3>' + resep.title + '</h3>' +
+      '<p>Oleh: ' + resep.author + ' | Kategori: ' + resep.category + '</p>' +
+      '<p>' + resep.description + '</p>' +
+      '<p><a href="detail.html?id=' + resep.id + '">Lihat Detail Resep</a></p>' +
+      '</article>';
+
+    wadah.appendChild(kartu);
+  });
+}
+
+function terapkanFilterBeranda() {
+  const kategori = document.getElementById('filter-kategori')?.value || '';
+  const kataKunci = document.getElementById('cari-resep')?.value || '';
+  const hasil = filterResep(semuaResepCache, kataKunci, kategori);
+  renderDaftarResep(hasil, semuaResepCache.length);
+}
 
 async function muatBeranda() {
   const wadah = document.getElementById('daftar-resep');
   if (!wadah) return;
 
-  const kategori = document.getElementById('filter-kategori').value;
-  let url = API_URL;
-  if (kategori !== '') {
-    url = API_URL + '?category=' + encodeURIComponent(kategori);
-  }
+  const responseAPI = await fetch(API_URL);
+  semuaResepCache = await responseAPI.json();
+  terapkanFilterBeranda();
 
   const response = await fetch(url);
   const daftarResep = await response.json();
@@ -149,9 +200,16 @@ async function muatDetail() {
 
 document.addEventListener('DOMContentLoaded', function () {
   const filterKategori = document.getElementById('filter-kategori');
+  const inputCari = document.getElementById('cari-resep');
+
   if (filterKategori) {
     muatBeranda();
-    filterKategori.addEventListener('change', muatBeranda);
+    filterKategori.addEventListener('change', terapkanFilterBeranda);
+  }
+
+  if (inputCari) {
+    const cariDebounced = debounce(terapkanFilterBeranda, 300);
+    inputCari.addEventListener('input', cariDebounced);
   }
 
   const formResep = document.getElementById('form-resep');
