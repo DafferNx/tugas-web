@@ -36,6 +36,20 @@
                 <h2 id="judul-form">Tambah Resep Baru</h2>
                 <p>Isi formulir di bawah ini untuk membagikan resep kreasi Anda sendiri ke dalam aplikasi.</p>
 
+                <div class="card" id="ai-composer">
+                    <h3>Asisten Draf Resep AI</h3>
+                    <p>Tuliskan ide atau bahan yang Anda miliki. AI akan mengisi formulir di bawah sebagai <strong>draf</strong> yang tetap perlu Anda periksa sebelum disimpan.</p>
+                    <div>
+                        <label for="prompt-ai">Prompt Resep:</label>
+                        <textarea id="prompt-ai" rows="3"
+                            placeholder="Contoh: buatkan resep nasi goreng pedas pakai telur dan kecap untuk 2 orang"></textarea>
+                    </div>
+                    <div style="margin-top: 0.5rem;">
+                        <button type="button" id="tombol-ai">Buat Draf dengan AI</button>
+                    </div>
+                    <p id="status-ai" role="alert" style="margin-top: 0.5rem;"></p>
+                </div>
+
                 <div class="card">
                     <form id="form-resep">
                         <input type="hidden" id="id-resep">

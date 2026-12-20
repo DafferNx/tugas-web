@@ -1,6 +1,15 @@
 import { validasiFormResep, filterResep, parseDaftarBaris } from './utils.js';
 
-const API_URL = '/recipes';
+const IS_LOCAL =
+  window.location.hostname === 'localhost' ||
+  window.location.hostname === '127.0.0.1';
+const API_BASE_URL = IS_LOCAL
+  ? ''
+  : 'https://tugas-web-103022400112.onrender.com';
+
+const API_URL = API_BASE_URL + '/recipes';
+const AI_API_URL = API_BASE_URL + '/ai/generate-recipe';
+const AI_ACCESS_TOKEN = 'dapurkita-dev-token';
 let semuaResepCache = [];
 
 function debounce(fn, delay = 300) {
@@ -24,16 +33,15 @@ function renderDaftarResep(daftarResep, totalSemua) {
     const kartu = document.createElement('div');
     kartu.className = 'card';
 
-    // Optimisasi 2: Lazy loading (untuk gambar di bawah layar) & dimensi eksplisit untuk mencegah CLS
     const lazyAttr = index > 0 ? ' loading="lazy"' : '';
     const gambarHtml = resep.imageUrl
       ? '<img src="' +
-        resep.imageUrl +
-        '" alt="' +
-        resep.title +
-        '"' +
-        lazyAttr +
-        ' decoding="async" width="400" height="250">'
+      resep.imageUrl +
+      '" alt="' +
+      resep.title +
+      '"' +
+      lazyAttr +
+      ' decoding="async" width="400" height="250">'
       : '';
 
     kartu.innerHTML =
@@ -181,6 +189,71 @@ document.addEventListener('DOMContentLoaded', function () {
   if (inputCari) {
     const cariDebounced = debounce(terapkanFilterBeranda, 300);
     inputCari.addEventListener('input', cariDebounced);
+  }
+
+  const tombolAi = document.getElementById('tombol-ai');
+  if (tombolAi) {
+    tombolAi.addEventListener('click', async function () {
+      const inputPrompt = document.getElementById('prompt-ai');
+      const statusAi = document.getElementById('status-ai');
+      const prompt = (inputPrompt?.value || '').trim();
+
+      if (prompt.length < 3) {
+        statusAi.textContent = 'Masukkan prompt resep minimal 3 karakter.';
+        statusAi.style.color = '#b91c1c';
+        return;
+      }
+
+      tombolAi.disabled = true;
+      tombolAi.textContent = 'Memproses dengan AI...';
+      statusAi.textContent = 'Sedang membuat draf resep...';
+      statusAi.style.color = '#334155';
+
+      try {
+        const response = await fetch(AI_API_URL, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Authorization: 'Bearer ' + AI_ACCESS_TOKEN,
+          },
+          body: JSON.stringify({ text: prompt }),
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+          const pesanError = Array.isArray(data.message)
+            ? data.message.join(', ')
+            : data.message || 'Gagal menghasilkan draf resep dari AI.';
+          statusAi.textContent = 'Error: ' + pesanError;
+          statusAi.style.color = '#b91c1c';
+          return;
+        }
+
+        document.getElementById('id-resep').value = '';
+        document.getElementById('nama-resep').value = data.title || '';
+        document.getElementById('kategori-menu').value =
+          data.category || 'Makanan Utama';
+        document.getElementById('deskripsi-resep').value =
+          data.description || '';
+        document.getElementById('bahan-resep').value = data.ingredients || '';
+        document.getElementById('langkah-resep').value = data.steps || '';
+        document.getElementById('judul-form').textContent = 'Tambah Resep Baru';
+        document.getElementById('tombol-simpan').textContent =
+          'Simpan dan Publikasikan Resep';
+
+        statusAi.textContent =
+          'Draf resep dari AI berhasil diisi ke form di bawah. Silakan periksa/edit terlebih dahulu lalu klik "Simpan dan Publikasikan Resep".';
+        statusAi.style.color = '#15803d';
+      } catch (err) {
+        statusAi.textContent =
+          'Gagal menghubungi server. Pastikan backend sedang berjalan.';
+        statusAi.style.color = '#b91c1c';
+      } finally {
+        tombolAi.disabled = false;
+        tombolAi.textContent = 'Buat Draf dengan AI';
+      }
+    });
   }
 
   const formResep = document.getElementById('form-resep');
