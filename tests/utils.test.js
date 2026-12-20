@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { validasiFormResep, filterResep, parseDaftarBaris } from "../js/utils";
+import { validasiFormResep, filterResep, parseDaftarBaris } from "../frontend/js/utils";
 
 describe('validasiFormResep', () => {
     it('harus mengembalikan valid true untuk data resep yang lengkap (happy path)',

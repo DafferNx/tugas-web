@@ -25,7 +25,7 @@ async function bootstrap() {
     }),
   );
 
-  app.useStaticAssets(join(process.cwd()));
+  app.useStaticAssets(join(process.cwd(), 'frontend'));
 
   const port = process.env.PORT ?? 3000;
   await app.listen(port);

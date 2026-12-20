@@ -5,7 +5,7 @@ const IS_LOCAL =
   window.location.hostname === '127.0.0.1';
 const API_BASE_URL = IS_LOCAL
   ? ''
-  : 'https://tugas-web-103022400112.onrender.com';
+  : 'https://tugas-web-103022400112.vercel.app';
 
 const API_URL = API_BASE_URL + '/recipes';
 const AI_API_URL = API_BASE_URL + '/ai/generate-recipe';
